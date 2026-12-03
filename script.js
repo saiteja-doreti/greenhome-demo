@@ -10,8 +10,28 @@ const header = $('#header');
 addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10), { passive: true });
 
 const nav = $('#nav');
-$('#menuToggle').addEventListener('click', () => nav.classList.toggle('open'));
-$$('#nav a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+const menuBtn = $('#menuToggle');
+const scrim = document.createElement('div');
+scrim.className = 'scrim';
+document.body.appendChild(scrim);
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menuBtn.classList.toggle('open', open);
+  scrim.classList.toggle('show', open);
+  menuBtn.setAttribute('aria-expanded', open);
+  menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
+menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+scrim.addEventListener('click', () => setMenu(false));
+addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+$$('#nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+// Phones: swipe rows get a hint, and pricing opens on the most popular card
+$$('.cards-3, .pricing-grid, .projects-grid').forEach(g => g.insertAdjacentHTML('afterend', '<p class="swipe-hint">Swipe for more →</p>'));
+if (matchMedia('(max-width:600px)').matches) {
+  const pg = $('.pricing-grid'), feat = $('.price-card.featured');
+  requestAnimationFrame(() => { pg.scrollLeft = feat.getBoundingClientRect().left - pg.getBoundingClientRect().left + pg.scrollLeft - (pg.clientWidth - feat.clientWidth) / 2; });
+}
 
 // ---------- Reveal on scroll ----------
 const io = new IntersectionObserver(entries => {

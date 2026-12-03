@@ -404,3 +404,64 @@ select:focus,input:focus,textarea:focus{outline:none;border-color:var(--g500);bo
 }
 @media (prefers-reduced-motion:reduce){.stages li.now::before{animation:none}.ring-fg{transition:none}}
 .room-info.warn{border-color:#f59e0b;background:#fffbeb}
+
+/* ================= Round 3: phone polish ================= */
+.mbar{display:none}
+.menu-toggle span{transform-origin:center}
+.menu-toggle.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.menu-toggle.open span:nth-child(2){opacity:0}
+.menu-toggle.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.scrim{position:fixed;inset:0;background:rgba(5,46,22,.35);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.show{opacity:1;pointer-events:auto}
+
+@media (max-width:1100px){
+  .menu-toggle{width:44px;height:44px;align-items:center;justify-content:center;padding:0}
+  .nav a:not(.btn){padding:.5rem 0;font-size:1.05rem}
+  .nav .btn{width:100%;min-height:48px}
+  .nav{box-shadow:0 20px 30px -20px rgba(0,0,0,.3)}
+}
+
+@media (max-width:600px){
+  /* iPhone zooms into inputs under 16px */
+  input,select,textarea{font-size:16px}
+  .section{padding:3.2rem 0}
+  .section-head{margin-bottom:2rem}
+  .hero{padding:2.5rem 0 3rem}
+  .hero-grid{gap:2rem}
+  .float-badge{font-size:.8rem;padding:.5rem .75rem}
+  .badge-1{left:4%;top:4%}.badge-2{right:4%;bottom:4%}
+  .btn{min-height:48px}
+  .hero-cta .btn{flex:1}
+
+  /* Swipe rows instead of long stacks */
+  .cards-3,.projects-grid,.pricing-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;max-width:none;margin:0 -4vw;padding:1rem 4vw 1.2rem;scrollbar-width:none}
+  .cards-3::-webkit-scrollbar,.projects-grid::-webkit-scrollbar,.pricing-grid::-webkit-scrollbar{display:none}
+  .cards-3>*,.projects-grid>*,.pricing-grid>*{flex:0 0 82%;scroll-snap-align:center;min-width:0}
+  .service{padding:1.5rem}
+  .price-card{padding:1.8rem 1.6rem}
+  .pricing-grid{padding-top:1.6rem}
+  .swipe-hint{display:block}
+
+  /* Process as a compact vertical timeline */
+  .steps{gap:0}
+  .steps li{display:grid;grid-template-columns:48px 1fr;column-gap:1rem;text-align:left;padding-bottom:1.2rem;position:relative}
+  .steps li:not(:last-child)::after{content:"";position:absolute;left:23px;top:48px;bottom:0;border-left:2px dashed var(--g500)}
+  .steps span{width:48px;height:48px;margin:0;grid-row:span 2;border-width:4px}
+  .steps h4{align-self:end}
+
+  .gantt .lbl small,.gantt .pay small{font-size:12px}
+  .footer-grid a:not(.logo),.footer-grid span,.contact-line{padding:.55rem 0;margin:0}
+  .footer{padding-bottom:5.5rem}
+  .copyright{margin-top:1.5rem}
+
+  /* Bottom action bar replaces the floating buttons */
+  .fab-wa,.fab-call{display:none!important}
+  .fab-top{left:auto;right:14px;bottom:calc(76px + env(safe-area-inset-bottom));width:44px;height:44px;font-size:1.1rem}
+  .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:.5rem;position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:.5rem .6rem calc(.5rem + env(safe-area-inset-bottom));box-shadow:0 -8px 24px -12px rgba(0,0,0,.25)}
+  .mbar a{display:flex;align-items:center;justify-content:center;gap:.35rem;min-height:48px;border-radius:14px;font-weight:700;font-size:.92rem;background:var(--g50);color:var(--g800)}
+  .mbar a:nth-child(2){background:#dcfce7}
+  .mbar .mbar-cta{background:var(--g600);color:#fff}
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+}
+.swipe-hint{display:none;text-align:center;font-size:.82rem;color:var(--muted);margin-top:.2rem}
+.section-dark .swipe-hint{color:#bbf7d0}
