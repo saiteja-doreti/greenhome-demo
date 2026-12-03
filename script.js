@@ -233,7 +233,7 @@ const dn = $('#dayNight');
 dn.addEventListener('click', () => {
   const night = stage.classList.toggle('night');
   dn.setAttribute('aria-pressed', night);
-  dn.textContent = night ? '☀️ Back to day' : '🌙 See it at night';
+  dn.innerHTML = `<svg class="ic" aria-hidden="true"><use href="#i-${night ? 'sun' : 'moon'}"/></svg> <span>${night ? 'Back to day' : 'See it at night'}</span>`;
 });
 $('#studioQuote').addEventListener('click', () => {
   serviceSel.value = 'Plan & 3D Elevation only';
@@ -362,7 +362,7 @@ function drawPlan() {
     return { name, why, kind, x, y, w: cw[col], h: rh[row] };
   });
 
-  const fs = Math.max(10, Math.min(18, bw / 26));
+  const fs = Math.max(12, Math.min(22, vbW * 0.036)); // readable on phones and desktop
   const rooms = plan.map((r, i) => {
     const X = bx + r.x * S, Y = by + r.y * S, Wd = r.w * S, H = r.h * S;
     return `<g class="room k-${r.kind}" data-i="${i}" tabindex="0" role="button" aria-label="${r.name}, ${Math.round(r.w)} by ${Math.round(r.h)} feet">
