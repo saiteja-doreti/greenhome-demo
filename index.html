@@ -10,6 +10,9 @@
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<div class="progress" id="progress"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 
 <!-- ===== Top bar ===== -->
 <div class="topbar">
@@ -29,11 +32,12 @@
       <span class="logo-text">Green Home<small>Construction</small></span>
     </a>
     <nav class="nav" id="nav">
-      <a href="#services">Services</a>
       <a href="#pricing">Pricing</a>
-      <a href="#calculator">Cost Estimator</a>
+      <a href="#calculator">Estimator</a>
+      <a href="#planner">Plot Planner</a>
+      <a href="#studio">Design Studio</a>
       <a href="#projects">Projects</a>
-      <a href="#process">Process</a>
+      <a href="#track">Track Build</a>
       <a href="#quote" class="btn btn-primary btn-sm">Get Free Quote</a>
     </nav>
     <button class="menu-toggle" id="menuToggle" aria-label="Open menu"><span></span><span></span><span></span></button>
@@ -63,7 +67,9 @@
         <div class="house-img">
           <!-- Replace with a real project photo: assets/hero.jpg -->
           <svg viewBox="0 0 400 300" class="house-svg" aria-hidden="true">
+            <g class="pl" data-d="6"><circle cx="330" cy="40" r="22" fill="#fde68a"/><ellipse cx="90" cy="45" rx="40" ry="12" fill="#fff" opacity=".8"/><ellipse cx="250" cy="25" rx="30" ry="9" fill="#fff" opacity=".7"/></g>
             <rect x="0" y="230" width="400" height="70" fill="#d9f99d"/>
+            <g class="pl" data-d="12">
             <rect x="70" y="110" width="260" height="130" fill="#fff" stroke="#14532d" stroke-width="3"/>
             <rect x="200" y="60" width="130" height="60" fill="#f0fdf4" stroke="#14532d" stroke-width="3"/>
             <rect x="60" y="100" width="280" height="12" fill="#14532d"/>
@@ -72,12 +78,15 @@
             <rect x="225" y="75" width="80" height="30" fill="#bae6fd" stroke="#14532d" stroke-width="2"/>
             <rect x="250" y="150" width="50" height="90" fill="#a16207"/>
             <rect x="175" y="135" width="50" height="45" fill="#bae6fd" stroke="#14532d" stroke-width="2"/>
+            </g>
+            <g class="pl" data-d="24">
             <circle cx="40" cy="200" r="28" fill="#16a34a"/><rect x="37" y="215" width="6" height="25" fill="#713f12"/>
             <circle cx="365" cy="195" r="24" fill="#22c55e"/><rect x="362" y="208" width="6" height="30" fill="#713f12"/>
+            </g>
           </svg>
         </div>
-        <div class="float-badge badge-1"><strong>3D</strong> Elevation included</div>
-        <div class="float-badge badge-2">✔ B.Tech Civil Engineer led</div>
+        <div class="float-badge badge-1 pl" data-d="-18"><strong>3D</strong> Elevation included</div>
+        <div class="float-badge badge-2 pl" data-d="-28">✔ B.Tech Civil Engineer led</div>
       </div>
     </div>
   </div>
@@ -86,9 +95,9 @@
 <!-- ===== Trust strip ===== -->
 <section class="trust">
   <div class="container trust-grid">
-    <div><strong>₹2,200</strong><span>per sq.ft onwards</span></div>
-    <div><strong>6-in-1</strong><span>plan to interiors</span></div>
-    <div><strong>100%</strong><span>engineer supervision</span></div>
+    <div><strong data-count="2200" data-pre="₹">₹2,200</strong><span>per sq.ft onwards</span></div>
+    <div><strong data-count="6" data-post="-in-1">6-in-1</strong><span>plan to interiors</span></div>
+    <div><strong data-count="100" data-post="%">100%</strong><span>engineer supervision</span></div>
     <div><strong>Free</strong><span>site consultation</span></div>
   </div>
 </section>
@@ -156,6 +165,105 @@
   </div>
 </section>
 
+<!-- ===== Design studio ===== -->
+<section class="section studio" id="studio">
+  <div class="container studio-grid">
+    <div class="studio-stage reveal" id="stage">
+      <svg viewBox="0 0 520 360" class="studio-svg" role="img" aria-label="Preview of a two-floor house in your chosen colours">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky-top"/><stop offset="1" class="sky-bot"/></linearGradient>
+        </defs>
+        <rect width="520" height="360" fill="url(#sky)"/>
+        <circle class="sun" cx="440" cy="60" r="26"/>
+        <g class="stars"><circle cx="60" cy="40" r="1.6"/><circle cx="140" cy="70" r="1.2"/><circle cx="220" cy="30" r="1.8"/><circle cx="320" cy="60" r="1.2"/><circle cx="380" cy="25" r="1.5"/><circle cx="480" cy="110" r="1.2"/></g>
+        <rect y="300" width="520" height="60" class="lawn"/>
+        <rect x="90" y="150" width="340" height="150" class="wall" stroke="#0f172a" stroke-width="2"/>
+        <rect x="230" y="78" width="200" height="80" class="wall" stroke="#0f172a" stroke-width="2"/>
+        <rect x="78" y="140" width="364" height="14" class="accent"/>
+        <rect x="220" y="68" width="222" height="12" class="accent"/>
+        <rect x="90" y="150" width="70" height="150" class="accent" opacity=".85"/>
+        <g class="win"><rect x="110" y="175" width="30" height="50"/><rect x="185" y="180" width="70" height="50"/><rect x="255" y="95" width="70" height="44"/><rect x="345" y="95" width="65" height="44"/><rect x="380" y="185" width="35" height="45"/></g>
+        <rect x="290" y="200" width="60" height="100" class="door" rx="3"/>
+        <circle cx="338" cy="252" r="3" fill="#fde68a"/>
+        <rect x="270" y="296" width="100" height="6" fill="#94a3b8"/>
+        <circle cx="40" cy="268" r="30" class="tree"/><rect x="37" y="285" width="6" height="18" fill="#713f12"/>
+        <circle cx="480" cy="262" r="26" class="tree"/><rect x="477" y="276" width="6" height="26" fill="#713f12"/>
+      </svg>
+      <button type="button" class="btn btn-ghost btn-sm daynight" id="dayNight" aria-pressed="false">🌙 See it at night</button>
+    </div>
+    <div class="studio-panel reveal">
+      <span class="eyebrow">Design Studio</span>
+      <h2>Try colours on your future home</h2>
+      <p class="lead-sm">Mix wall, accent and door colours, then switch to night to see the lights on. Our 3D elevation service does this for your actual plan.</p>
+      <div class="swatch-group" data-part="wall"><h4>Walls</h4>
+        <button style="--c:#ffffff" data-c="#ffffff" class="active" aria-label="White"></button>
+        <button style="--c:#f5f0e6" data-c="#f5f0e6" aria-label="Ivory"></button>
+        <button style="--c:#e7e5e4" data-c="#e7e5e4" aria-label="Light grey"></button>
+        <button style="--c:#fde7c8" data-c="#fde7c8" aria-label="Peach"></button>
+        <button style="--c:#dbeafe" data-c="#dbeafe" aria-label="Sky blue"></button>
+      </div>
+      <div class="swatch-group" data-part="accent"><h4>Accent &amp; cladding</h4>
+        <button style="--c:#14532d" data-c="#14532d" class="active" aria-label="Forest green"></button>
+        <button style="--c:#78350f" data-c="#78350f" aria-label="Teak brown"></button>
+        <button style="--c:#334155" data-c="#334155" aria-label="Slate"></button>
+        <button style="--c:#b45309" data-c="#b45309" aria-label="Terracotta"></button>
+        <button style="--c:#111827" data-c="#111827" aria-label="Charcoal"></button>
+      </div>
+      <div class="swatch-group" data-part="door"><h4>Main door</h4>
+        <button style="--c:#a16207" data-c="#a16207" class="active" aria-label="Golden oak"></button>
+        <button style="--c:#7c2d12" data-c="#7c2d12" aria-label="Walnut"></button>
+        <button style="--c:#1f2937" data-c="#1f2937" aria-label="Black"></button>
+        <button style="--c:#166534" data-c="#166534" aria-label="Green"></button>
+        <button style="--c:#991b1b" data-c="#991b1b" aria-label="Maroon"></button>
+      </div>
+      <a href="#quote" class="btn btn-primary" id="studioQuote">Get a 3D elevation for my plan →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Plot planner ===== -->
+<section class="section" id="planner">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Plot Planner</span>
+      <h2>What can I build on my plot?</h2>
+      <p>Enter your plot size and road facing. We sketch a Vastu-friendly layout you can click through, room by room.</p>
+    </div>
+    <div class="planner-grid">
+      <div class="planner-controls reveal">
+        <div class="row2">
+          <label>Plot width (ft)<input type="number" id="plotW" min="20" max="100" value="30" /></label>
+          <label>Plot depth (ft)<input type="number" id="plotD" min="25" max="150" value="40" /></label>
+        </div>
+        <label>Road facing
+          <div class="seg seg4" id="facing">
+            <button type="button" data-v="E" class="active">East</button>
+            <button type="button" data-v="N">North</button>
+            <button type="button" data-v="W">West</button>
+            <button type="button" data-v="S">South</button>
+          </div>
+        </label>
+        <label>Bedrooms
+          <div class="seg seg2" id="bhk">
+            <button type="button" data-v="2" class="active">2 BHK</button>
+            <button type="button" data-v="3">3 BHK</button>
+          </div>
+        </label>
+        <div class="plot-stats">
+          <div><span>Plot area</span><b id="plotArea">—</b></div>
+          <div><span>Ground-floor footprint</span><b id="footprint">—</b></div>
+        </div>
+        <div class="room-info" id="roomInfo" aria-live="polite"><b>Tap a room</b><span>to see its size and why it sits there.</span></div>
+        <p class="tool-sub">Sample layout with typical setbacks (5 ft front, 3 ft sides and rear). Your engineer draws the real plan to local rules.</p>
+        <a class="btn btn-wa btn-block" id="sharePlan" href="https://wa.me/" target="_blank" rel="noopener">Share my plan on WhatsApp</a>
+      </div>
+      <div class="planner-stage reveal">
+        <svg id="planSvg" class="plan-svg" role="img" aria-label="Sample floor plan sketch"></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== Cost calculator ===== -->
 <section class="section" id="calculator">
   <div class="container calc-wrap reveal">
@@ -192,6 +300,37 @@
       <a href="#quote" class="btn btn-primary btn-block" id="calcQuote">Get exact quote for this →</a>
     </div>
   </div>
+
+  <div class="container tools-grid">
+    <!-- EMI -->
+    <div class="tool-card reveal" id="emi">
+      <h3>🏦 Home loan EMI</h3>
+      <p class="tool-sub">Loan amount starts at 80% of your estimate above. Bank rates vary; this is for illustration.</p>
+      <label>Loan amount <output id="loanOut"></output>
+        <input type="range" id="loan" min="500000" max="20000000" step="50000" value="2300000" />
+      </label>
+      <div class="row2">
+        <label>Interest rate (% p.a.)<input type="number" id="rate" min="5" max="15" step="0.05" value="8.5" /></label>
+        <label>Tenure (years)<input type="number" id="years" min="1" max="30" step="1" value="20" /></label>
+      </div>
+      <div class="emi-out">
+        <div><span>Monthly EMI</span><strong id="emiVal">—</strong></div>
+        <div><span>Total interest</span><b id="emiInt">—</b></div>
+        <div><span>Total payable</span><b id="emiTot">—</b></div>
+      </div>
+      <div class="emi-bar" aria-hidden="true"><i id="emiBar"></i></div>
+      <div class="emi-legend"><span><i class="k1"></i>Principal</span><span><i class="k2"></i>Interest</span></div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="tool-card reveal" id="timeline">
+      <h3>🗓️ Build timeline &amp; pay-as-you-build</h3>
+      <p class="tool-sub">Pick a start month. Uses the floors and package chosen above. Timings and the payment split are an example; your schedule and terms are fixed in the contract.</p>
+      <label>Start month<input type="month" id="startMonth" /></label>
+      <ol class="gantt" id="gantt"></ol>
+      <p class="handover">Estimated handover: <strong id="handover">—</strong></p>
+    </div>
+  </div>
 </section>
 
 <!-- ===== Projects ===== -->
@@ -221,6 +360,42 @@
         <div class="ph ph-3"></div>
         <figcaption><span class="chip">Completed</span><h4>Independent House</h4><p>SN Puram, Tirupati</p></figcaption>
       </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Customer portal concept ===== -->
+<section class="section portal" id="track">
+  <div class="container portal-grid">
+    <div class="reveal">
+      <span class="eyebrow">Track your build</span>
+      <h2>Watch your home rise, from anywhere</h2>
+      <p class="lead-sm">A private progress page for every customer: stage updates, site photos, quality checks and the engineer's notes. Ideal for families living away from Tirupati.</p>
+      <ul class="ticks">
+        <li>Weekly site photos and stage updates</li>
+        <li>Quality checks signed off by the engineer</li>
+        <li>Payments released stage by stage</li>
+      </ul>
+      <p class="concept-note">Concept preview with sample data, to show how the portal could look.</p>
+    </div>
+    <div class="phone reveal" aria-label="Sample progress screen">
+      <div class="phone-top"><b>Your Home · G+1</b><small>Sample project</small></div>
+      <div class="ring-wrap">
+        <svg viewBox="0 0 120 120" class="ring"><circle cx="60" cy="60" r="50" class="ring-bg"/><circle cx="60" cy="60" r="50" class="ring-fg" id="ringFg"/></svg>
+        <div class="ring-txt"><strong id="ringPct">0%</strong><span>complete</span></div>
+      </div>
+      <ol class="stages" id="stages">
+        <li class="done">Plan &amp; approvals</li>
+        <li class="done">Foundation</li>
+        <li class="done">Ground floor slab</li>
+        <li class="now">First floor slab <em>in progress</em></li>
+        <li>Brickwork &amp; plaster</li>
+        <li>Finishing &amp; handover</li>
+      </ol>
+      <div class="update">
+        <div class="update-ph">Site photo</div>
+        <div><b>Engineer's note</b><p>Shuttering checked, steel placed as per drawing. Slab casting scheduled.</p></div>
+      </div>
     </div>
   </div>
 </section>
@@ -259,6 +434,24 @@
   </div>
 </section>
 
+<!-- ===== FAQ ===== -->
+<section class="section" id="faq">
+  <div class="container faq-wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions home owners ask us</h2>
+    </div>
+    <div class="faq reveal">
+      <details open><summary>What does the per sq.ft rate depend on?</summary><p>The package you choose: Material Contract (₹2,200), Standard (₹2,400) or Premium (₹2,600) per sq.ft. Each comes with its own material specification, which we share in writing with your quote.</p></details>
+      <details><summary>Do you help with building approvals?</summary><p>Yes. We help with the municipal and building permission paperwork so your project isn't held up.</p></details>
+      <details><summary>Is the 3D elevation included?</summary><p>Yes, a 3D elevation is included so you can see your home's exterior before construction starts.</p></details>
+      <details><summary>Who supervises the construction?</summary><p>Every project is led and supervised by a B.Tech Civil Engineer.</p></details>
+      <details><summary>Do you charge for a site visit?</summary><p>No. The first site consultation is free. Call 93474 74714 to book one.</p></details>
+      <details><summary>Can you do only the plan or only interiors?</summary><p>Yes. Building plans, floor plans, 3D elevation, approvals and interiors are also available as separate services.</p></details>
+    </div>
+  </div>
+</section>
+
 <!-- ===== Quote form ===== -->
 <section class="section quote" id="quote">
   <div class="container quote-grid">
@@ -290,6 +483,12 @@
           <option>Interior Design</option>
         </select>
       </label>
+      <div class="row">
+        <label>Free site visit on<input name="visit" type="date" id="visitDate" /></label>
+        <label>Time slot
+          <select name="slot"><option value="">Any time</option><option>Morning (9–12)</option><option>Afternoon (12–4)</option><option>Evening (4–7)</option></select>
+        </label>
+      </div>
       <label>Message<textarea name="msg" rows="3" placeholder="Floors, budget, timeline…"></textarea></label>
       <button class="btn btn-primary btn-block" type="submit">Prepare my quote request →</button>
       <a class="btn btn-wa btn-block" id="waLink" href="https://wa.me/919347474714" target="_blank" rel="noopener" hidden>💬 Send on WhatsApp</a>
@@ -315,6 +514,7 @@
 <!-- Floating actions -->
 <a class="fab fab-wa" href="https://wa.me/919347474714" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
 <a class="fab fab-call" href="tel:+919347474714" aria-label="Call">📞</a>
+<button class="fab fab-top" id="toTop" aria-label="Back to top">↑</button>
 
 <script src="script.js"></script>
 </body>
